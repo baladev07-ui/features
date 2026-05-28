@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Round off - On Transaction Total</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="card">
+      <h1>Round off - On Transaction Total</h1>
+      <p class="subtitle">Configure method, increment and decimal preference to calculate round off based on total plus tax.</p>
+
+      <form id="roundoff-form" novalidate>
+        <div class="field-grid">
+          <label for="mode">Round Off Mode</label>
+          <select id="mode" required>
+            <option value="" selected disabled>Select a mode</option>
+            <option value="none">No round off</option>
+            <option value="up">Round up</option>
+            <option value="down">Round down</option>
+            <option value="nearest">Round nearest</option>
+          </select>
+
+          <label for="step">Round Off Up To</label>
+          <select id="step" required disabled>
+            <option value="" selected disabled>Select increment</option>
+            <option value="0.005">0.005</option>
+            <option value="0.01">0.01</option>
+            <option value="0.05">0.05</option>
+            <option value="0.10">0.10</option>
+            <option value="0.25">0.25</option>
+            <option value="0.50">0.50</option>
+            <option value="1">1</option>
+            <option value="5">5</option>
+            <option value="10">10</option>
+          </select>
+
+          <label for="decimal-preference">Decimal Preference (Item Rates)</label>
+          <select id="decimal-preference" required>
+            <option value="0">0</option>
+            <option value="2" selected>2</option>
+            <option value="3">3</option>
+          </select>
+
+          <label for="amount">Subtotal Amount in Cart</label>
+          <input id="amount" type="number" step="any" min="0" placeholder="Enter subtotal amount in cart" required>
+
+          <label for="tax-amount">Tax Amount in Cart</label>
+          <input id="tax-amount" type="number" step="any" min="0" placeholder="Enter tax amount in cart" required>
+        </div>
+
+        <div class="actions">
+          <button type="submit">Calculate Round Off</button>
+          <button type="button" id="select-tender" class="hidden">Select Tender</button>
+          <button type="button" id="reset">Reset</button>
+        </div>
+      </form>
+
+      <section class="results" id="results" aria-live="polite">
+        <h2>Result</h2>
+        <p><span>Total amount to be paid (Subtotal + Tax):</span> <strong id="considered-amount">-</strong></p>
+        <p><span>Round off value:</span> <strong id="roundoff-value">-</strong></p>
+        <p><span>Rounded total:</span> <strong id="rounded-total">-</strong></p>
+      </section>
+
+      <section class="tender-panel hidden" id="tender-panel">
+        <h2>Payment Tender Selection</h2>
+        <p class="subtitle">Split payment across tenders after selecting payment based round off.</p>
+        <p class="small-text tender-note">Click a tender field to preload the suggested amount based on your round off preference. You can adjust the amount manually before recording payment.</p>
+        <div class="field-grid">
+          <label for="tender-with-roundoff">Tender with round off</label>
+          <div class="tender-input-row">
+            <input id="tender-with-roundoff" type="number" step="any" min="0" value="0">
+            <button type="button" id="record-with" class="record-btn">Record</button>
+          </div>
+
+          <label for="tender-without-roundoff">Tender without round off</label>
+          <div class="tender-input-row">
+            <input id="tender-without-roundoff" type="number" step="any" min="0" value="0">
+            <button type="button" id="record-without" class="record-btn">Record</button>
+          </div>
+        </div>
+
+        <div class="tender-summary">
+          <p><span>Total tendered:</span> <strong id="total-tendered">0.00</strong></p>
+          <p><span>Remaining amount:</span> <strong id="remaining-amount">-</strong></p>
+          <p><span>Round off adjustment:</span> <strong id="tender-roundoff">0.00</strong></p>
+          <button type="button" id="complete-sale" disabled>Complete Sale</button>
+          <p class="small-text">Complete sale is enabled once tendered amounts cover the amount due.</p>
+        </div>
+      </section>
+
+      <p id="message" class="message"></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
